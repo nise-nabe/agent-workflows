@@ -1,0 +1,24 @@
+{
+  "name": "agent-workflows",
+  "version": "0.1.0",
+  "description": "Shared token-efficient GitHub, issue-to-PR, PR review, and workflow-routing skills for coding agents.",
+  "author": {
+    "name": "nise-nabe",
+    "url": "https://github.com/nise-nabe"
+  },
+  "homepage": "https://github.com/nise-nabe/agent-workflows",
+  "repository": "https://github.com/nise-nabe/agent-workflows",
+  "license": "MIT",
+  "keywords": [
+    "agent",
+    "workflow",
+    "github",
+    "pull-request",
+    "code-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Workflows",
+    "shortDescription": "Token-efficient GitHub and review workflows for coding agents"
+  }
+}
