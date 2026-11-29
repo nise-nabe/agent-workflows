@@ -2,8 +2,8 @@
 name: workflow-router
 description: >-
   Route coding-agent tasks to the correct on-demand workflow skill. Read this first
-  when the user asks for a branch audit, PR review-comment triage, an issue fix,
-  or a docs-only change. Prevents loading unrelated skills and wasting tokens.
+  when the user asks for a branch audit, post-implementation verification, PR
+  review-comment triage, an issue fix, or a docs-only change. Prevents loading unrelated skills and wasting tokens.
 ---
 
 # Workflow router
@@ -13,6 +13,7 @@ Pick **one** primary path. Do not read unrelated workflow skills in full.
 | User intent | Read | Do not read |
 |-------------|------|-------------|
 | `/thermos PR N` or full branch audit | `thermo-nuclear-review`, when available | `pr-review-response` |
+| Post-implementation verification before opening or updating a PR | The repository audit skill, when available; otherwise its verification instructions | `pr-review-response` |
 | Address comments on an existing PR | `pr-review-response` | `issue-to-pr` |
 | Fix a GitHub issue and open a PR | `issue-to-pr` | `pr-review-response` |
 | Docs or agent-configuration-only change | `cloud-github` plus the repository's own verification instructions | Full implementation skills |
