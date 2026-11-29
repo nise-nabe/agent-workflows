@@ -61,8 +61,8 @@ Checkout the PR branch before reading code. Never reset an existing local branch
 ```bash
 git fetch origin <headRefName>
 if git show-ref --verify --quiet refs/heads/<headRefName>; then
-  git checkout <headRefName>
-  git merge --ff-only origin/<headRefName>
+  git checkout <headRefName> &&
+    git merge --ff-only origin/<headRefName>
 else
   git checkout -B <headRefName> origin/<headRefName>
 fi
