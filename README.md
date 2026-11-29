@@ -54,7 +54,7 @@ For reproducible consumer setups, commit the consumer's `apm.yml` and `apm.lock.
 
 ## Versioning
 
-Bump the plugin and marketplace versions together when making user-visible workflow changes. Consumers should pin a tag or commit instead of tracking `main` once stable releases are published. The current plugin version is 0.1.2.
+Bump the plugin and marketplace versions together when making user-visible workflow changes. Consumers should pin a tag or commit instead of tracking `main` once stable releases are published. The current plugin version is 0.1.3.
 
 ## License
 
