@@ -1,6 +1,6 @@
 {
   "name": "agent-workflows",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Shared token-efficient GitHub, issue-to-PR, PR review, and workflow-routing skills for coding agents.",
   "author": {
     "name": "nise-nabe",
