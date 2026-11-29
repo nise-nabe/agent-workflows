@@ -56,11 +56,16 @@ Use `line` for current placement; fall back to `originalLine` for outdated threa
 
 `gh pr view N --json headRefName,baseRefName,title` is useful for branch metadata, but it does not return inline review-thread bodies; keep that query separate from the GraphQL thread query.
 
-Checkout the PR branch before reading code:
+Checkout the PR branch before reading code. Never reset an existing local branch with `checkout -B`: it can drop unpushed review-fix commits. Fast-forward only when the branch already exists; stop and inspect divergence manually if `--ff-only` fails.
 
 ```bash
 git fetch origin <headRefName>
-git checkout -B <headRefName> origin/<headRefName>
+if git show-ref --verify --quiet refs/heads/<headRefName>; then
+  git checkout <headRefName> &&
+    git merge --ff-only origin/<headRefName>
+else
+  git checkout -B <headRefName> origin/<headRefName>
+fi
 ```
 
 ## 2. Triage before editing
