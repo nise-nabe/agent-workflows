@@ -15,6 +15,8 @@ Prefer harness-native PR tools for ordinary PR operations. Inline review-thread 
 
 Before using `gh`, run `command -v gh` and `gh auth status`. If unavailable, use harness-native tools for what they support and report that thread enumeration is unavailable.
 
+Do not use `gh api repos/.../pulls/{n}/comments` for routine triage: the REST response includes `diff_hunk` for every comment and can cost tens of kilobytes of context. Use GraphQL and paginate instead.
+
 Replace `OWNER`, `REPO`, and `N`:
 
 ```bash
@@ -50,7 +52,9 @@ gh api graphql -f query='
 }'
 ```
 
-Use `line` for current placement; fall back to `originalLine` for outdated threads. Paginate only when `pageInfo.hasNextPage` is true.
+Use `line` for current placement; fall back to `originalLine` for outdated threads. Use `startLine` / `originalStartLine` for multi-line comments. Paginate `reviewThreads` and per-thread `comments` only when `pageInfo.hasNextPage` is true; do not raise `first` blindly because token cost grows with every extra node.
+
+`gh pr view N --json headRefName,baseRefName,title` is useful for branch metadata, but it does not return inline review-thread bodies; keep that query separate from the GraphQL thread query.
 
 Checkout the PR branch before reading code:
 
