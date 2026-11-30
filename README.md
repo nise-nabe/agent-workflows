@@ -9,6 +9,7 @@ The repository provides the `agent-workflows` skill package/plugin with generic,
 - `issue-to-pr` — implement one GitHub issue and open a PR
 - `pr-review-response` — triage, fix, verify, and resolve PR review comments
 - `github-release` — publish versioned artifacts as GitHub Release assets and update downstream registries
+- `intellij-ui-guidelines` — design or audit IntelliJ Platform plugin UI against the official JetBrains UI Guidelines
 
 These skills are intentionally repository-neutral. Keep product-specific implementation rules, build commands, review checklists, and audit requirements in the consuming repository or in a small repository-specific overlay skill.
 
@@ -54,7 +55,7 @@ For reproducible consumer setups, commit the consumer's `apm.yml` and `apm.lock.
 
 ## Versioning
 
-Bump the plugin and marketplace versions together when making user-visible workflow changes. Consumers should pin a tag or commit instead of tracking `main` once stable releases are published. The current plugin version is 0.1.3.
+Bump the plugin and marketplace versions together when making user-visible workflow changes. Consumers should pin a tag or commit instead of tracking `main` once stable releases are published. The current plugin version is 0.1.4.
 
 ## License
 
